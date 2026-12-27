@@ -1,34 +1,31 @@
-mkdir -p ~/AmcaLogger && cd ~/AmcaLogger && cat << 'PYEOF' > write_app.py
-from pathlib import Path
-
-code = '''import json
+import json
 import os
 import sys
 import urllib.request
 from datetime import datetime
 
-RESET = "\\033[0m"
-CYAN = "\\033[96m"
-GREEN = "\\033[92m"
-YELLOW = "\\033[93m"
-RED = "\\033[91m"
-MAGENTA = "\\033[95m"
-BOLD = "\\033[1m"
+RESET = "\033[0m"
+CYAN = "\033[96m"
+GREEN = "\033[92m"
+YELLOW = "\033[93m"
+RED = "\033[91m"
+MAGENTA = "\033[95m"
+BOLD = "\033[1m"
 
 AMCA_BANNER = [
     "    ___                   ",
     "   /   |  ____ ___  _____ ____ _",
-    "  / /| | / __ `__ \\\\/ ___/ / __ `/",
+    "  / /| | / __ `__ \\/ ___/ / __ `/",
     " / ___ |/ / / / / / /__/ / /_/ / ",
-    "/_/  |_/_/ /_/ /_/\\\\___/  \\\\__,_/  ",
+    "/_/  |_/_/ /_/ /_/\\___/  \\__,_/  ",
 ]
 
 LOGGER_BANNER = [
     "    __    ____  __________  __________  ____ ",
-    "   / /   / __ \\\\/ ____/ ____/ ____/ __ \\\\/ __ \\\\",
+    "   / /   / __ \\/ ____/ ____/ ____/ __ \\/ __ \\",
     "  / /   / / / / / __/ / __/ __/ / /_/ / /_/ /",
     " / /___/ /_/ / /_/ / /_/ / /___/ _, _/ _, _/ ",
-    "/_____/\\\\____/\\\\____/\\\\____/_____/_/ |_/_/ |_|  ",
+    "/_____/\\____/\\____/\\____/_____/_/ |_/_/ |_|  ",
 ]
 
 LOG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "log.txt")
@@ -50,7 +47,7 @@ def save_log(data):
         f"Ulke={data.get('country')} | "
         f"Sehir={data.get('city')} | "
         f"ISP={conn.get('isp')} | "
-        f"ASN={conn.get('asn')}\\n"
+        f"ASN={conn.get('asn')}\n"
     )
     with open(LOG_FILE, "a", encoding="utf-8") as f:
         f.write(line)
@@ -63,7 +60,7 @@ def print_result(data):
 
     conn = data.get("connection", {})
     tz = data.get("timezone", {})
-    print(f"\\n{GREEN}{BOLD}--- Acik Ag Bilgileri (Pasif OSINT) ---{RESET}")
+    print(f"\n{GREEN}{BOLD}--- Acik Ag Bilgileri (Pasif OSINT) ---{RESET}")
     print(f"{CYAN}IP        :{RESET} {data.get('ip')}")
     print(f"{CYAN}Tip       :{RESET} {data.get('type')}")
     print(f"{CYAN}Ulke      :{RESET} {data.get('country')} ({data.get('country_code')})")
@@ -88,10 +85,10 @@ def main():
             print(f"{CYAN}{BOLD}{line}{RESET}")
         for line in LOGGER_BANNER:
             print(f"{MAGENTA}{BOLD}{line}{RESET}")
-        print(f"\\n{YELLOW}1{RESET} - IP Sorgula")
+        print(f"\n{YELLOW}1{RESET} - IP Sorgula")
         print(f"{YELLOW}2{RESET} - Kendi IP Sorgula")
         print(f"{YELLOW}3{RESET} - Cikis")
-        choice = input(f"\\n{BOLD}Secim (1/2/3): {RESET}").strip()
+        choice = input(f"\n{BOLD}Secim (1/2/3): {RESET}").strip()
 
         if choice == "1":
             ip = input("Sorgulanacak IP adresi: ").strip()
@@ -99,25 +96,21 @@ def main():
                 print_result(fetch_ip_info(ip))
             except Exception as exc:
                 print(f"{RED}Hata: {exc}{RESET}")
-            input(f"\\n{CYAN}Devam etmek icin Enter'a bas...{RESET}")
+            input(f"\n{CYAN}Devam etmek icin Enter'a bas...{RESET}")
         elif choice == "2":
             try:
                 print_result(fetch_ip_info(""))
             except Exception as exc:
                 print(f"{RED}Hata: {exc}{RESET}")
-            input(f"\\n{CYAN}Devam etmek icin Enter'a bas...{RESET}")
+            input(f"\n{CYAN}Devam etmek icin Enter'a bas...{RESET}")
         elif choice == "3":
             print(f"{GREEN}Cikis yapiliyor...{RESET}")
             sys.exit(0)
         else:
             print(f"{RED}Gecersiz secim.{RESET}")
-            input(f"\\n{CYAN}Devam etmek icin Enter'a bas...{RESET}")
+            input(f"\n{CYAN}Devam etmek icin Enter'a bas...{RESET}")
 
 
 if __name__ == "__main__":
     main()
-'''
-
-Path("AmcaLogger.py").write_text(code, encoding="utf-8")
-PYEOF
-python3 write_app.py && rm write_app.py && python3 -m py_compile AmcaLogger.py && python3 AmcaLogger.py
+    
